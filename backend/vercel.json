@@ -1,0 +1,37 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --no-audit --no-fund",
+  "buildCommand": "npm run db:generate && npm run build && npm prune --omit=dev --omit=optional --ignore-scripts --offline --no-audit --no-fund",
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 30,
+      "includeFiles": "{dist/**,node_modules/.prisma/client/**}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/v1/:route*",
+      "destination": "/api/index?__khidmatRoute=:route*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "regions": [
+    "sin1"
+  ]
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+.qa-env
+*.key
+*.pem
+*.p12
+*.pfx
+*.log
+*.dump
+*.sql.gz
+*.zip
+.git/

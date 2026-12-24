@@ -1,3 +1,4 @@
+import {assertVerifiedPostgresTLS} from './verified-postgres';
 import 'dotenv/config';
 import {PrismaClient,Prisma} from '@prisma/client';
 import {randomBytes,createHash} from 'node:crypto';
@@ -12,8 +13,7 @@ async function seedJudge(){
  if(!judgeEnabled())throw new Error('Judge demo disabled');
  if(publicDemoMode()){
   if(process.env.KHIDMAT_DEMO_BOOTSTRAP!=='true')throw new Error('Explicit one-time public demo bootstrap required');
-  const ssl=await db.$queryRaw<{ssl:boolean}[]>`SELECT ssl FROM pg_stat_ssl WHERE pid=pg_backend_pid()`;
-  if(ssl[0]?.ssl!==true)throw new Error('TLS connection required for public demonstration bootstrap');
+  await assertVerifiedPostgresTLS(db);
   await assertOnlyJudgeRows(db);
  }
  const existing=await db.user.findUnique({where:{email:JUDGE_EMAIL}});

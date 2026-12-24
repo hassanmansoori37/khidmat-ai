@@ -4,6 +4,8 @@
 
 CodeStorm Hack Day Karachi · Task 6 — Food and Welfare (Khidmat)
 
+**Live fictional judge demo:** [Khidmat AI](https://khidmat-ai-pakistan.vercel.app/) · [Judge sign-in](https://khidmat-ai-pakistan.vercel.app/login) · [API health](https://khidmat-ai-pakistan-api.vercel.app/api/v1/health). The demo card provides dedicated public read-only credentials.
+
 Khidmat AI connects assistance applications, human verification, center-level meal planning, resource matching, accountable delivery, donor relations and a PKR financial subledger. It is an integrated humanitarian technology prototype with a React citizen experience and an operations Command Center backed by NestJS and PostgreSQL.
 
 > **Fictional hackathon demonstration, not a live welfare service.** No official government/NGO partnership, measured real-world impact, production certification, commercial accounting compliance or transfer of real money is claimed. Never enter real beneficiary, donor or staff details.

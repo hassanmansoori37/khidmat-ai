@@ -3,7 +3,10 @@ README.md
 backend/.dockerignore
 backend/.env.example
 backend/.env.public-demo.example
+backend/.vercelignore
 backend/Dockerfile
+backend/VERCEL-ADAPTER.md
+backend/api/index.js
 backend/package-lock.json
 backend/package.json
 backend/prisma/migrations/phase4b_accountability/README.md
@@ -12,6 +15,7 @@ backend/prisma/migrations/phase5_finance/README.md
 backend/prisma/migrations/phase5_finance/migration.sql
 backend/prisma/phase3-baseline.sql
 backend/prisma/schema.prisma
+backend/public/index.html
 backend/scripts/bootstrap-public-demo.cjs
 backend/scripts/bootstrap-public-demo.test.cjs
 backend/src/accountability.test.ts
@@ -31,7 +35,10 @@ backend/src/phase2.ts
 backend/src/security.test.ts
 backend/src/security.ts
 backend/src/seed.ts
+backend/src/verified-postgres.test.ts
+backend/src/verified-postgres.ts
 backend/tsconfig.json
+backend/vercel.json
 demo/browser-acceptance.mjs
 demo/fictional-paper-form.html
 demo/fictional-paper-form.png
@@ -42,6 +49,7 @@ docs/FINAL_RELEASE.md
 docs/GITHUB_SUBMISSION.md
 docs/JUDGE_DEMO.md
 docs/KHIDMAT_PHASE4B_REPORT.md
+docs/NEON_VERCEL_RELEASE.md
 docs/PHASE3_REPORT.md
 docs/PHASE4B_AI_SAFEGUARDS.md
 docs/PHASE4B_DEPENDENCY_REMEDIATION.md

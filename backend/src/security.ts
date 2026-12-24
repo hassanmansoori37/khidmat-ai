@@ -1,3 +1,4 @@
+import {approvedProxyConfig} from './verified-postgres';
 import {randomBytes, randomUUID, scrypt, timingSafeEqual} from 'node:crypto';
 import {promisify} from 'node:util';
 import {HttpException, ArgumentsHost, Catch, ExceptionFilter} from '@nestjs/common';
@@ -60,6 +61,7 @@ export function requireLocalConfig(){
   if(!host||host!==db.hostname||db.pathname!=='/khidmat_public_demo')throw new Error('Dedicated approved public-demo database required');
   const allowed=new Set(['sslmode','sslaccept','sslcert','sslrootcert','schema','connection_limit','pool_timeout','connect_timeout','socket_timeout','pgbouncer','statement_cache_size','application_name','channel_binding']);
   if([...db.searchParams.keys()].some(k=>!allowed.has(k)||db.searchParams.getAll(k).length!==1)||db.searchParams.get('sslmode')!=='require'||db.searchParams.get('sslaccept')!=='strict'||(db.searchParams.get('schema')??'public')!=='public')throw new Error('Public demo requires verified PostgreSQL TLS and approved connection options');
+  if(process.env.KHIDMAT_NEON_PROXY_TLS==='true')approvedProxyConfig(db);
  }else{
   if(process.env.NODE_ENV==='production'&&process.env.KHIDMAT_LOCAL_PRODUCTION!=='true')throw new Error('Hosted production is not enabled');
   if(!['127.0.0.1','localhost','[::1]'].includes(db.hostname))throw new Error('Only authenticated loopback PostgreSQL is allowed in local release');

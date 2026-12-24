@@ -185,15 +185,17 @@ class Api {
  @Post('ai/intake/:id/confirm') async confirm(@Req()r:any,@Param('id')id:string,@Body()d:RequestDto){role(r.user,'ADMIN','INTAKE');assertDemoTenant(r.user);validateRepairRequest(d);return db.$transaction(async tx=>{const draft=await tx.intake.updateMany({where:{id,organizationId:r.user.organizationId,confirmed:false},data:{confirmed:true}});if(!draft.count)throw new ConflictException('Draft unavailable');return createRequest(d,r.user,tx);});}
 }
 @Module({controllers:[Api,FinanceController]}) class AppModule{}
-async function main(){
- const port=requireLocalConfig();await db.$connect();await assertHostedRuntime(db);
+export async function createApplication(){
+ requireLocalConfig();await db.$connect();await assertHostedRuntime(db);
  const app=await NestFactory.create<NestExpressApplication>(AppModule,{bodyParser:false,logger:['error','warn']});
  app.use(requestLog);app.use(helmet());
  app.enableCors({origin:publicDemoMode()?[hostedPublicOrigin()]:['http://127.0.0.1:5340','http://localhost:5340','http://127.0.0.1:5360','http://localhost:5360','http://127.0.0.1:5370','http://localhost:5370','http://127.0.0.1:5371','http://localhost:5371'],methods:['GET','POST','PATCH'],allowedHeaders:['Content-Type','Authorization']});
  const limiter=(limit:number)=>rateLimit({windowMs:60000,limit,standardHeaders:'draft-8',legacyHeaders:false,message:{statusCode:429,message:'Too many requests; please retry shortly'}});
- app.use('/api/v1',limiter(240));app.use('/api/v1/public',limiter(25));app.use('/api/v1/auth/login',limiter(12));app.use('/api/v1/auth/revoke-all',limiter(6));app.use('/api/v1/ai',limiter(12));app.use(hostedReadOnly);app.useBodyParser('json',{limit:'6mb'});
+ app.use('/api/v1',limiter(240));app.use('/api/v1/public',limiter(25));app.use('/api/v1/auth/login',limiter(12));app.use('/api/v1/auth/revoke-all',limiter(6));app.use('/api/v1/ai',limiter(12));app.use(hostedReadOnly);app.useBodyParser('json',{limit:publicDemoMode()?'4kb':'6mb'});
  app.useGlobalGuards(new AuthGuard());app.useGlobalFilters(new RedactedExceptionFilter());
  app.useGlobalPipes(new ValidationPipe({transform:true,whitelist:true,forbidNonWhitelisted:true}));
- app.enableShutdownHooks();await app.listen(port,publicDemoMode()?'0.0.0.0':'127.0.0.1');
+ return app;
+}
+async function main(){const port=requireLocalConfig();const app=await createApplication();app.enableShutdownHooks();await app.listen(port,publicDemoMode()?'0.0.0.0':'127.0.0.1');
 }
 if(require.main===module)main().catch(()=>{console.error('Backend startup failed; check secure configuration and database connectivity.');process.exit(1)});

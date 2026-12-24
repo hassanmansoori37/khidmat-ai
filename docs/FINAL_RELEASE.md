@@ -48,3 +48,16 @@ See [deployment guide](PUBLIC_DEMO_DEPLOYMENT.md) and [Phase 5 report](PHASE5_RE
 - Cloud testing has no owner Gemini key. Real provider integrations were verified by the owner on the separate Phase 5 Windows candidate.
 - Urdu coverage is improved but not guaranteed exhaustive; data names and some generated/errors/method strings may remain English. Device camera and external map tile availability not guaranteed. 
 - No full GL, actual donations/payment processing, tax certification, real welfare service, independent tenant isolation/production security certification, real organization onboarding, distributed public quota guarantees or commercial deployment approval.
+
+## Hosted adapter update
+
+After the independent 233 browser checks, the separate hosted adapter and narrow Neon-specific transport proof were reviewed. Latest backend build and 45/45 tests passed; ordinary PostgreSQL live adapter regression, post-prune checks and targeted production dependency audit (zero findings) passed. Official Neon proxy documentation and actual protected diagnostic verified client encryption, authorized certificate and exact DB/owner identity. The dedicated Neon Free database baseline plus both additive migrations applied successfully. The initial seed transaction rolled back to zero rows across all 15 reviewed tables; only a guarded seed resume is permitted. External production verification remains a separate step. See [Neon/Vercel release](NEON_VERCEL_RELEASE.md).
+
+## Live release — December 25, before 05:00 PKT
+
+- Frontend: https://khidmat-ai-pakistan.vercel.app/ — Vercel Hobby noncommercial fictional demo.
+- Backend: https://khidmat-ai-pakistan-api.vercel.app/api/v1/health — real status ok, database connected, Gemini disabled in public mode.
+- Neon Free dedicated fictional database: all three migrations passed, judge-only seed passed; SELECT-only non-owner runtime role, exact TLS client/identity and fictional fixture verification passed. Neon requires plaintext password initialization over verified TLS rather than a pre-hashed verifier; targeted matching role-command query statistics cleanup passed, temporary preview owner/runtime credentials removed. Future role rotation through provider control plane is recommended.
+- Live external API smoke: 22/22 passed (health, Judge real sign-in and restricted role, overview/map category filters/forecast/finance/donor/request/beneficiary reads, unauthorized finance rejection, six mutation/private/AI denies, exact origin and untrusted CORS denial).
+- Actual live Chrome: homepage, judge one-click sign-in, database-backed dashboard 18 requests/18 beneficiaries, three welfare centers and six loaded OpenStreetMap tiles, Food filter 18 to 6 requests.
+- Public mode remains fictional/read-only. Real Gemini and full mutation workflows remain on private accepted local release only. No commercial production certification or paid resources.

@@ -1,3 +1,4 @@
+import {assertVerifiedPostgresTLS} from './verified-postgres';
 import type {PrismaClient} from '@prisma/client';
 import {JUDGE_ORG,JUDGE_EMAIL,hostedRouteAllowed,publicDemoMode} from './security';
 const tables=['User','Location','Beneficiary','Request','Duplicate','Demand','Inventory','Allocation','Intake','Audit','StockMovement','FinanceFund','FinanceDonor','FinanceCampaign','FinanceEntry'];
@@ -11,8 +12,7 @@ export async function assertOnlyJudgeRows(db:PrismaClient){
 export async function assertHostedRuntime(db:PrismaClient){
  if(!publicDemoMode())return;
  if(process.env.KHIDMAT_DEMO_BOOTSTRAP==='true')throw new Error('Bootstrap credentials cannot run public runtime');
- const ssl=await db.$queryRaw<{ssl:boolean}[]>`SELECT ssl FROM pg_stat_ssl WHERE pid=pg_backend_pid()`;
- if(ssl.length!==1||ssl[0].ssl!==true)throw new Error('Verified PostgreSQL TLS session required');
+ await assertVerifiedPostgresTLS(db);
  const role=await db.$queryRaw<{safe:boolean}[]>`SELECT NOT (rolsuper OR rolcreatedb OR rolcreaterole OR rolreplication OR rolbypassrls) AND NOT has_schema_privilege(current_user,'public','CREATE') AND NOT has_database_privilege(current_user,current_database(),'CREATE') AS safe FROM pg_roles WHERE rolname=current_user`;
  if(role.length!==1||role[0].safe!==true)throw new Error('Public demo runtime role must be unprivileged');
  const perms=await db.$queryRaw<{unsafe:boolean}[]>`SELECT EXISTS (SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relkind IN ('r','p','v','m','f') AND has_table_privilege(current_user,c.oid,'INSERT, UPDATE, DELETE, TRUNCATE, TRIGGER')) AS unsafe`;
