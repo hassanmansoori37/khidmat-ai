@@ -1,0 +1,27 @@
+# Optional explicit import of this new, independent fictional judge service only.
+# Inspect the plan and abort if any billing/card is requested; no automated deploy after Git pushes.
+services:
+  - type: web
+    name: khidmat-fictional-judge-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: 'off'
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: KHIDMAT_PUBLIC_DEMO
+        value: 'true'
+      - key: KHIDMAT_DEMO_DB_HOST
+        sync: false
+      - key: KHIDMAT_PUBLIC_ORIGIN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: KHIDMAT_REQUEST_LOG
+        value: 'true'

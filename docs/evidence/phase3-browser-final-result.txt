@@ -1,0 +1,413 @@
+PASS Public / 1440
+PASS Public /apply 1440
+PASS Public /track 1440
+PASS Public /privacy 1440
+PASS Public /login 1440
+PASS Public / 820
+PASS Public /apply 820
+PASS Public /track 820
+PASS Public /privacy 820
+PASS Public /login 820
+PASS Public / 390
+PASS Public /apply 390
+PASS Public /track 390
+PASS Public /privacy 390
+PASS Public /login 390
+PASS Public / 320
+PASS Public /apply 320
+PASS Public /track 320
+PASS Public /privacy 320
+PASS Public /login 320
+PASS Locally hosted Plus Jakarta Sans loaded
+PASS Mobile public navigation and application CTA
+PASS Reduced motion mode honors CSS preference
+PASS Admin real UI login
+PASS Staff /staff 1440
+PASS Staff /staff/requests 1440
+PASS Staff /staff/beneficiaries 1440
+PASS Staff /staff/vision 1440
+PASS Staff /staff/verify 1440
+PASS Staff /staff/predict 1440
+PASS Staff /staff/inventory 1440
+PASS Staff /staff/distribution 1440
+PASS Staff /staff/map 1440
+PASS Staff /staff/audit 1440
+PASS Staff /staff/copilot 1440
+PASS Staff /staff 820
+PASS Staff /staff/requests 820
+PASS Staff /staff/beneficiaries 820
+PASS Staff /staff/vision 820
+PASS Staff /staff/verify 820
+PASS Staff /staff/predict 820
+PASS Staff /staff/inventory 820
+PASS Staff /staff/distribution 820
+PASS Staff /staff/map 820
+PASS Staff /staff/audit 820
+PASS Staff /staff/copilot 820
+PASS Staff /staff 390
+PASS Staff /staff/requests 390
+PASS Staff /staff/beneficiaries 390
+PASS Staff /staff/vision 390
+PASS Staff /staff/verify 390
+PASS Staff /staff/predict 390
+PASS Staff /staff/inventory 390
+PASS Staff /staff/distribution 390
+PASS Staff /staff/map 390
+PASS Staff /staff/audit 390
+PASS Staff /staff/copilot 390
+PASS Staff /staff 320
+PASS Staff /staff/requests 320
+PASS Staff /staff/beneficiaries 320
+PASS Staff /staff/vision 320
+PASS Staff /staff/verify 320
+PASS Staff /staff/predict 320
+PASS Staff /staff/inventory 320
+PASS Staff /staff/distribution 320
+PASS Staff /staff/map 320
+PASS Staff /staff/audit 320
+PASS Staff /staff/copilot 320
+PASS Dashboard shows seeded live DB counts before any mutations
+PASS Command center alert panel opens and closes
+PASS Map category filter and real refresh
+PASS Public Urdu localization and RTL mobile
+PASS Final map offline state and center data
+PASS Map CSV download via real browser
+PASS UI forecast non-default buffer persists
+PASS Distribution manual invalid token rejected in UI
+Loaded candidate asset: index-BulrNy4K.js
+PASS Final production asset identity and local font
+PASS Final desktop sidebar sign-out is visible
+PASS Final map center detail and scrolled proof
+PASS Final Copilot composer visible and provider unavailable handled
+PASS Final Vision valid fictional image preview and provider failure
+PASS Distribution role UI denies audit and beneficiaries
+[
+  {
+    "name": "Public / 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /apply 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /track 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /privacy 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /login 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Public / 820",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /apply 820",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /track 820",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /privacy 820",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /login 820",
+    "status": "PASS"
+  },
+  {
+    "name": "Public / 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /apply 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /track 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /privacy 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /login 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Public / 320",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /apply 320",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /track 320",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /privacy 320",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /login 320",
+    "status": "PASS"
+  },
+  {
+    "name": "Locally hosted Plus Jakarta Sans loaded",
+    "status": "PASS"
+  },
+  {
+    "name": "Mobile public navigation and application CTA",
+    "status": "PASS"
+  },
+  {
+    "name": "Reduced motion mode honors CSS preference",
+    "status": "PASS"
+  },
+  {
+    "name": "Admin real UI login",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/requests 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/beneficiaries 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/vision 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/verify 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/predict 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/inventory 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/distribution 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/map 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/audit 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/copilot 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff 820",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/requests 820",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/beneficiaries 820",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/vision 820",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/verify 820",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/predict 820",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/inventory 820",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/distribution 820",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/map 820",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/audit 820",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/copilot 820",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/requests 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/beneficiaries 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/vision 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/verify 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/predict 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/inventory 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/distribution 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/map 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/audit 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/copilot 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff 320",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/requests 320",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/beneficiaries 320",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/vision 320",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/verify 320",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/predict 320",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/inventory 320",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/distribution 320",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/map 320",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/audit 320",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/copilot 320",
+    "status": "PASS"
+  },
+  {
+    "name": "Dashboard shows seeded live DB counts before any mutations",
+    "status": "PASS"
+  },
+  {
+    "name": "Command center alert panel opens and closes",
+    "status": "PASS"
+  },
+  {
+    "name": "Map category filter and real refresh",
+    "status": "PASS"
+  },
+  {
+    "name": "Public Urdu localization and RTL mobile",
+    "status": "PASS"
+  },
+  {
+    "name": "Final map offline state and center data",
+    "status": "PASS"
+  },
+  {
+    "name": "Map CSV download via real browser",
+    "status": "PASS"
+  },
+  {
+    "name": "UI forecast non-default buffer persists",
+    "status": "PASS"
+  },
+  {
+    "name": "Distribution manual invalid token rejected in UI",
+    "status": "PASS"
+  },
+  {
+    "name": "Final production asset identity and local font",
+    "status": "PASS"
+  },
+  {
+    "name": "Final desktop sidebar sign-out is visible",
+    "status": "PASS"
+  },
+  {
+    "name": "Final map center detail and scrolled proof",
+    "status": "PASS"
+  },
+  {
+    "name": "Final Copilot composer visible and provider unavailable handled",
+    "status": "PASS"
+  },
+  {
+    "name": "Final Vision valid fictional image preview and provider failure",
+    "status": "PASS"
+  },
+  {
+    "name": "Distribution role UI denies audit and beneficiaries",
+    "status": "PASS"
+  }
+]

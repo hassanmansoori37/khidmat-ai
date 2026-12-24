@@ -1,0 +1,18 @@
+
+> khidmat-ai-frontend@1.0.0 test
+> node --test tests/api.test.mjs
+
+✔ session token only in session storage; logout clears token (19.555306ms)
+✔ request uses same-origin API path with POST JSON and authenticated header (44.11712ms)
+✔ validation error is thrown rather than falsely reporting success (2.420694ms)
+✔ network or non-JSON server errors cannot report false success (1.691671ms)
+✔ list helper handles arrays, paginated objects, and missing values (1.897797ms)
+✔ CSV export validates content type and authenticates, never treats JSON as CSV (3.933969ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 326.482167

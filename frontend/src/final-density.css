@@ -1,0 +1,43 @@
+/* Last-mile presentation: keep high-priority controls visible on laptop screens. */
+.ops-workspace .sidebar{overflow:hidden}
+.ops-workspace .sidebar .ops-nav{flex:1 1 auto;min-height:0;align-content:start;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3d4b5f transparent;padding-inline-end:2px}
+.ops-workspace .sidebar .sidebar-bottom{flex:0 0 auto;margin-top:8px;padding-top:8px}
+.ops-workspace .sidebar .ops-brand,.ops-workspace .sidebar .ops-sidebar-context{flex:0 0 auto}
+.ops-workspace input[type=file]::file-selector-button{border:1px solid #b8ded0;border-radius:8px;padding:7px 12px;margin-inline-end:9px;color:#065f46;background:white;font:inherit;font-weight:700;cursor:pointer}
+.ops-workspace input[type=file]::file-selector-button:hover{background:#ecfdf5;border-color:#059669}
+@media(min-width:1151px){
+ .intel-map-page{gap:13px}
+ .intel-page.intel-map-page .intel-map-stat{padding:10px 15px}
+ .intel-map-page .intel-map-stat strong{margin:2px 0}
+ .intel-page.intel-map-page .intel-filter-panel{padding:13px 16px}
+ .intel-map-page .intel-filter-panel .intel-panel-head{margin-bottom:9px}
+ .intel-map-page .intel-active-filter{padding-top:7px;margin-top:7px}
+ .intel-page.intel-map-page .intel-map-panel{padding:14px}
+ .intel-map-page .intel-map-panel .intel-panel-head{margin-bottom:9px}
+ .intel-map-page .basemap-status{padding:7px 9px;min-height:0}
+ .intel-map-page .demand-map-grid{height:350px!important}
+}
+@media(min-width:1001px) and (max-height:1000px){
+ .intel-copilot .intel-chat-body{min-height:0}
+ .intel-chat-empty{padding:20px 24px 17px}
+ .intel-chat-empty .intel-chat-emblem{width:48px;height:48px;border-radius:16px;margin-bottom:10px}
+ .intel-chat-empty .intel-chat-emblem svg{width:25px;height:25px}
+ .intel-chat-empty h2{font-size:1.55rem}
+ .intel-chat-empty>p{margin-top:5px}
+ .intel-chat-empty .intel-prompt-list{gap:7px;margin:12px 0 8px}
+ .intel-chat-empty .intel-prompt{padding:8px 10px;gap:10px}
+ .intel-chat-empty .intel-prompt-icon{width:32px;height:32px}
+ .intel-chat-empty .intel-prompt-icon svg{width:17px;height:17px}
+ .intel-chat-compose{padding:12px 15px}
+ .intel-chat-compose textarea{min-height:60px}
+ .intel-chat-log{max-height:clamp(240px,calc(100dvh - 430px),460px)}
+}
+@keyframes khidmat-enter-card{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){
+ .premium-journey{animation:khidmat-enter-card .55s var(--ease-out) .1s both}
+ .premium-journey .journey-step{animation:khidmat-enter-card .45s var(--ease-out) both}
+ .premium-journey .journey-step:nth-child(1){animation-delay:.18s}
+ .premium-journey .journey-step:nth-child(2){animation-delay:.24s}
+ .premium-journey .journey-step:nth-child(3){animation-delay:.30s}
+ .premium-journey .journey-step:nth-child(4){animation-delay:.36s}
+}

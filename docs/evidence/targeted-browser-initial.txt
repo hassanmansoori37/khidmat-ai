@@ -1,0 +1,39 @@
+PASS Public Urdu localization and RTL mobile
+PASS Admin UI login
+PASS Final map offline state and center data
+PASS Map CSV download via real browser
+PASS UI forecast non-default buffer persists
+FAIL Distribution manual invalid token rejected in UI invalid token not visibly rejected
+FAIL Distribution role UI denies audit and beneficiaries audit denial absent
+[
+  {
+    "name": "Public Urdu localization and RTL mobile",
+    "status": "PASS"
+  },
+  {
+    "name": "Admin UI login",
+    "status": "PASS"
+  },
+  {
+    "name": "Final map offline state and center data",
+    "status": "PASS"
+  },
+  {
+    "name": "Map CSV download via real browser",
+    "status": "PASS"
+  },
+  {
+    "name": "UI forecast non-default buffer persists",
+    "status": "PASS"
+  },
+  {
+    "name": "Distribution manual invalid token rejected in UI",
+    "status": "FAIL",
+    "reason": "invalid token not visibly rejected"
+  },
+  {
+    "name": "Distribution role UI denies audit and beneficiaries",
+    "status": "FAIL",
+    "reason": "audit denial absent"
+  }
+]

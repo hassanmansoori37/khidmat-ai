@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+const values=new Map();
+globalThis.sessionStorage={getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)};
+const {api,rows,setToken,hasToken,errorText}=await import('../src/api.ts');
+test('session token only in session storage; logout clears token',()=>{setToken('fictional-test-token');assert.equal(hasToken(),true);assert.equal(values.get('khidmat-session'),'fictional-test-token');setToken('');assert.equal(hasToken(),false);assert.equal(values.size,0)});
+test('request uses same-origin API path with POST JSON and authenticated header',async()=>{setToken('fictional-token');globalThis.fetch=async (path,options)=>{assert.equal(path,'/api/v1/requests');assert.equal(options.method,'POST');assert.equal(options.headers.Authorization,'Bearer fictional-token');assert.deepEqual(JSON.parse(options.body),{type:'FOOD'});return new Response(JSON.stringify({id:'fictional'}),{headers:{'content-type':'application/json'}})};assert.deepEqual(await api('/requests',{type:'FOOD'}),{id:'fictional'});setToken('')});
+test('validation error is thrown rather than falsely reporting success',async()=>{globalThis.fetch=async()=>new Response(JSON.stringify({message:['Invalid name','Invalid quantity']}),{status:400,headers:{'content-type':'application/json'}});await assert.rejects(api('/requests',{}),/Invalid name, Invalid quantity/)});
+test('network or non-JSON server errors cannot report false success',async()=>{globalThis.fetch=async()=>new Response('gateway failure',{status:502});await assert.rejects(api('/health'),/502/);globalThis.fetch=async()=>{throw new Error('offline')};await assert.rejects(api('/health'),/offline/)});
+test('list helper handles arrays, paginated objects, and missing values',()=>{assert.deepEqual(rows(null),[]);assert.deepEqual(rows({items:[1]}),[1]);assert.deepEqual(rows([2]),[2]);assert.equal(errorText(new Error('failed')),'failed')});
+
+
+test('CSV export validates content type and authenticates, never treats JSON as CSV',async()=>{const {apiText}=await import('../src/api.ts');setToken('fixture-token');globalThis.fetch=async(path,options)=>{assert.equal(path,'/api/v1/analytics/export?type=FOOD');assert.equal(options.headers.Authorization,'Bearer fixture-token');return new Response('center,count\nFictional,1',{headers:{'content-type':'text/csv'}})};assert.equal(await apiText('/analytics/export?type=FOOD'),'center,count\nFictional,1');globalThis.fetch=async()=>new Response('{}',{headers:{'content-type':'application/json'}});await assert.rejects(apiText('/analytics/export'),/Unexpected export format/);globalThis.fetch=async()=>new Response('forbidden',{status:403});await assert.rejects(apiText('/analytics/export'),/403/);setToken('')});
+
+test('finance decimal amounts are exact positive strings and display without binary rounding', async()=>{
+ const {validMoney,moneyDisplay,campaignProgress}=await import('../src/finance-helpers.ts');
+ assert.equal(validMoney('0.00'),false); assert.equal(validMoney('000.00'),false); assert.equal(validMoney('1.001'),false); assert.equal(validMoney('1e3'),false); assert.equal(validMoney('-1'),false); assert.equal(validMoney('9999999999999999.99'),true);
+ assert.equal(moneyDisplay('9999999999999999.99'),'PKR 9,999,999,999,999,999.99');
+ assert.equal(moneyDisplay('-0.10'),'PKR -0.10'); assert.equal(moneyDisplay(null),'—');
+ assert.deepEqual(campaignProgress('9000000000000000.00','9999999999999999.99'),{percent:'90',meter:90});
+ assert.deepEqual(campaignProgress('120.00','100.00'),{percent:'120',meter:100});
+ assert.equal(campaignProgress('10.00','0.00'),null);
+});
+test('finance CSV escapes commas, quotes and formula prefixes while retaining exact negative decimals',async()=>{
+ const {financeCsv}=await import('../src/finance-helpers.ts');
+ const output=financeCsv([['Month','Balance'],['2026-12','-0.10'],['=SUM(A1:A2)','x,"y"'],[' @malicious','10.00']]);
+ assert.match(output,/"2026-12","-0.10"/); assert.match(output,/"'=SUM\(A1:A2\)","x,""y"""/); assert.match(output,/"' @malicious","10.00"/);
+});
+
+test('monthly chart uses exact decimal magnitudes on one scale including negative reversals',async()=>{
+ const {monthlyBarRatios}=await import('../src/finance-helpers.ts');
+ const got=monthlyBarRatios([{donations:'9999999999999999.99',expenses:'4999999999999999.99'},{donations:'-1999999999999999.99',expenses:'0.00'}]);
+ assert.deepEqual(got,[[{negative:false,percent:100},{negative:false,percent:49.99}],[{negative:true,percent:19.99},{negative:false,percent:0}]]);
+ assert.deepEqual(monthlyBarRatios([{donations:'0.00',expenses:'0.00'}]),[[{negative:false,percent:0},{negative:false,percent:0}]]);
+ assert.deepEqual(monthlyBarRatios([{donations:'missing',expenses:'0.01'}]),[[{negative:null,percent:null},{negative:false,percent:100}]]);
+});
+
+test('hosted API origin rejects credentials, paths, unencrypted and misleading alternate origins',async()=>{
+ const {validateApiOrigin}=await import('../src/api.ts');
+ assert.equal(validateApiOrigin(undefined),'');assert.equal(validateApiOrigin('https://api.example.test'),'https://api.example.test');
+ for(const bad of ['http://api.example.test','https://api.example.test/path','https://api.example.test/','https://user:secret@api.example.test','https://api.example.test?query=1','https://api.example.test#fragment','//api.example.test'])assert.throws(()=>validateApiOrigin(bad),/origin/i);
+});
+test('successful HTML or malformed JSON cannot be accepted as a successful API operation',async()=>{
+ globalThis.fetch=async()=>new Response('<html>SPA fallback</html>',{headers:{'content-type':'text/html'}});
+ await assert.rejects(api('/health'),/Unexpected API response/);
+ globalThis.fetch=async()=>new Response('{malformed',{headers:{'content-type':'application/json'}});
+ await assert.rejects(api('/health'),/Unexpected API response/);
+});

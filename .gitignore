@@ -1,0 +1,67 @@
+# Secrets and private runtime configuration
+.env
+.env.*
+!.env.example
+!.env.public-demo.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.token
+credentials*.json
+secrets*.json
+.npmrc
+# Dependencies and generated outputs
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+# Databases, backup archives, temporary/runtime files
+.pgdata/
+pgdata/
+.pg-*
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.backup
+*.bak
+*.tmp
+*.log
+*.log.*
+*.zip
+*.encrypted
+database-checkpoint*
+Khidmat-stable-backups/
+# Browser QA profiles, generated evidence and editor files
+.edge-qa-*/
+.chromium-qa-*/
+browser-evidence/
+ui-evidence/
+downloads/
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Phase 4B candidate-specific private local configuration and operations
+private-runtime/
+pgdata*/
+*.dpapi
+*.encrypted
+candidate-backup*
+Start-Phase4B.cmd
+Stop-Phase4B.cmd
+
+# Hosted deployment authentication/configuration
+.vercel/
+.railway/
+.netlify/
+*.sql.gz
+*.tar.gz
+*.age

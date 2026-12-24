@@ -1,0 +1,103 @@
+PASS Final / 1440
+PASS Final /login 1440
+PASS Final / 820
+PASS Final /login 820
+PASS Final / 390
+PASS Final /login 390
+PASS Final / 320
+PASS Final /login 320
+Loaded candidate asset: index-KCYxpqZF.js
+PASS Final production asset identity and local font
+PASS Final Admin real UI login
+PASS Final helper bundle /staff 1440
+PASS Final helper bundle /staff/map 1440
+PASS Final helper bundle /staff/vision 1440
+PASS Final helper bundle /staff/copilot 1440
+PASS Final helper bundle /staff 390
+PASS Final helper bundle /staff/map 390
+PASS Final helper bundle /staff/vision 390
+PASS Final helper bundle /staff/copilot 390
+PASS Mobile pending request note clearly discloses non-persistence
+PASS Audit displays actual authenticated actor string on fictional approval
+[
+  {
+    "name": "Final / 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Final /login 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Final / 820",
+    "status": "PASS"
+  },
+  {
+    "name": "Final /login 820",
+    "status": "PASS"
+  },
+  {
+    "name": "Final / 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Final /login 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Final / 320",
+    "status": "PASS"
+  },
+  {
+    "name": "Final /login 320",
+    "status": "PASS"
+  },
+  {
+    "name": "Final production asset identity and local font",
+    "status": "PASS"
+  },
+  {
+    "name": "Final Admin real UI login",
+    "status": "PASS"
+  },
+  {
+    "name": "Final helper bundle /staff 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Final helper bundle /staff/map 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Final helper bundle /staff/vision 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Final helper bundle /staff/copilot 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Final helper bundle /staff 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Final helper bundle /staff/map 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Final helper bundle /staff/vision 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Final helper bundle /staff/copilot 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Mobile pending request note clearly discloses non-persistence",
+    "status": "PASS"
+  },
+  {
+    "name": "Audit displays actual authenticated actor string on fictional approval",
+    "status": "PASS"
+  }
+]

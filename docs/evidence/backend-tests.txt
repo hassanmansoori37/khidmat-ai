@@ -1,0 +1,23 @@
+✔ name similarity normalizes capitalization and punctuation (2.109752ms)
+✔ near names and same locality yield transparent evidence (0.588033ms)
+✔ same locality alone does not flag distinct household (0.287798ms)
+✔ forecast computes recent average with buffer (0.211905ms)
+✔ forecast uses same weekday when at least two observations (0.136763ms)
+✔ forecast reports missing evidence (0.072517ms)
+✔ date filters use inclusive Karachi calendar boundaries (1.832621ms)
+✔ date/category validation rejects impossible calendar dates, reversed ranges, arrays and unknown category (2.059016ms)
+✔ forecast GET buffer accepts integer 0–100 and rejects floats out of range (0.453824ms)
+✔ center counts preserve separate category deficits and avoid recounting allocated requests (0.418802ms)
+✔ center remains visible with zero request or stock (0.11457ms)
+✔ timeline uses actual audit timestamps and unknown legacy approval has null date (0.244343ms)
+✔ CSV escaping neutralizes formula cells and doubles quotes (0.21557ms)
+✔ copilot uses canonical aggregate intent, never sends raw user question (0.894157ms)
+✔ Vision requires canonical base64, known file signature and at most 4 MiB (112.901978ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1483.645093

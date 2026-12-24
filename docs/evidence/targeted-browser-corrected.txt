@@ -1,0 +1,17 @@
+PASS Admin UI login
+PASS Distribution manual invalid token rejected in UI
+PASS Distribution role UI denies audit and beneficiaries
+[
+  {
+    "name": "Admin UI login",
+    "status": "PASS"
+  },
+  {
+    "name": "Distribution manual invalid token rejected in UI",
+    "status": "PASS"
+  },
+  {
+    "name": "Distribution role UI denies audit and beneficiaries",
+    "status": "PASS"
+  }
+]

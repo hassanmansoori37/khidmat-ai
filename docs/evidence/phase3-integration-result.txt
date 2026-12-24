@@ -1,0 +1,106 @@
+PASS Anonymous requests API denied
+PASS Admin fictional login and identity
+PASS Staff role isolation across four real logins
+PASS Database-driven lists and analytics
+PASS Invalid request rejected
+PASS Public food application and private tracking
+PASS Staff ration and medical requests
+PASS Exact fictional duplicate detected and human review
+PASS Generate tomorrow forecast from actual history
+PASS Approve fictional food request and recommend stock
+PASS Cross-organization read and mutation isolation
+PASS QR delivery once and replay rejected
+PASS Dashboard totals reconcile with real API records
+PASS Phase 2 forecast buffer and validation
+PASS Phase 2 command center and demand map filters
+PASS Phase 2 CSV admin authorization and private-data sanitation
+PASS Phase 2 malformed Vision image rejected
+PASS Phase 2 provider-absent Copilot fails closed
+UNVERIFIED Gemini real fictional paper extraction No provider key in isolated QA environment
+{
+  "suite": "Khidmat AI fictional integration",
+  "results": [
+    {
+      "name": "Anonymous requests API denied",
+      "status": "PASS"
+    },
+    {
+      "name": "Admin fictional login and identity",
+      "status": "PASS"
+    },
+    {
+      "name": "Staff role isolation across four real logins",
+      "status": "PASS"
+    },
+    {
+      "name": "Database-driven lists and analytics",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid request rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Public food application and private tracking",
+      "status": "PASS"
+    },
+    {
+      "name": "Staff ration and medical requests",
+      "status": "PASS"
+    },
+    {
+      "name": "Exact fictional duplicate detected and human review",
+      "status": "PASS"
+    },
+    {
+      "name": "Generate tomorrow forecast from actual history",
+      "status": "PASS"
+    },
+    {
+      "name": "Approve fictional food request and recommend stock",
+      "status": "PASS"
+    },
+    {
+      "name": "Cross-organization read and mutation isolation",
+      "status": "PASS"
+    },
+    {
+      "name": "QR delivery once and replay rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Dashboard totals reconcile with real API records",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 2 forecast buffer and validation",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 2 command center and demand map filters",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 2 CSV admin authorization and private-data sanitation",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 2 malformed Vision image rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 2 provider-absent Copilot fails closed",
+      "status": "PASS"
+    },
+    {
+      "name": "Gemini real fictional paper extraction",
+      "status": "UNVERIFIED",
+      "reason": "No provider key in isolated QA environment"
+    }
+  ],
+  "totals": {
+    "pass": 18,
+    "fail": 0,
+    "unverified": 1
+  }
+}

@@ -1,0 +1,17 @@
+PASS Admin UI login
+PASS Final map label geometry 1440
+PASS Final map label geometry 390
+[
+  {
+    "name": "Admin UI login",
+    "status": "PASS"
+  },
+  {
+    "name": "Final map label geometry 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Final map label geometry 390",
+    "status": "PASS"
+  }
+]

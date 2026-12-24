@@ -1,0 +1,236 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "postgresql"
+ url = env("DATABASE_URL")
+}
+model User {
+ id String @id @default(uuid())
+ organizationId String
+ email String @unique
+ name String
+ passwordHash String
+ role String
+ active Boolean @default(true)
+ sessionVersion Int @default(0)
+}
+model Location {
+ id String @id @default(uuid())
+ organizationId String
+ name String
+ area String
+ latitude Float
+ longitude Float
+ requests Request[]
+ inventory Inventory[]
+ demand Demand[]
+ financeCampaigns FinanceCampaign[]
+ financeEntries FinanceEntry[]
+ @@unique([organizationId,id])
+}
+model Beneficiary {
+ id String @id @default(uuid())
+ organizationId String
+ name String
+ phone String?
+ locality String
+ householdSize Int
+ createdAt DateTime @default(now())
+ requests Request[]
+ cases Duplicate[] @relation("Subject")
+ matches Duplicate[] @relation("Candidate")
+ @@unique([organizationId,id])
+ @@index([organizationId,locality])
+}
+model Request {
+ id String @id @default(uuid())
+ organizationId String
+ reference String @unique
+ trackingHash String
+ beneficiaryId String
+ beneficiary Beneficiary @relation(fields:[organizationId,beneficiaryId],references:[organizationId,id])
+ locationId String
+ location Location @relation(fields:[organizationId,locationId],references:[organizationId,id])
+ type String
+ quantity Int
+ notes String?
+ status String @default("PENDING")
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ allocation Allocation?
+ decisionReason String?
+ @@unique([organizationId,id])
+ @@index([organizationId,status])
+}
+model Duplicate {
+ id String @id @default(uuid())
+ organizationId String
+ beneficiaryId String
+ candidateId String
+ beneficiary Beneficiary @relation("Subject",fields:[organizationId,beneficiaryId],references:[organizationId,id])
+ candidate Beneficiary @relation("Candidate",fields:[organizationId,candidateId],references:[organizationId,id])
+ score Int
+ reasons String[]
+ status String @default("NEEDS_REVIEW")
+ reviewer String?
+ decisionReason String?
+ @@unique([beneficiaryId,candidateId])
+}
+model Demand {
+ id String @id @default(uuid())
+ organizationId String
+ locationId String
+ location Location @relation(fields:[organizationId,locationId],references:[organizationId,id])
+ date DateTime
+ demand Int
+ fulfilled Int
+ @@unique([locationId,date])
+}
+model Inventory {
+ id String @id @default(uuid())
+ organizationId String
+ locationId String
+ location Location @relation(fields:[organizationId,locationId],references:[organizationId,id])
+ name String
+ type String
+ quantity Int
+ allocations Allocation[]
+ movements StockMovement[]
+ @@unique([organizationId,id])
+}
+model Allocation {
+ id String @id @default(uuid())
+ organizationId String
+ requestId String @unique
+ request Request @relation(fields:[organizationId,requestId],references:[organizationId,id])
+ inventoryId String
+ inventory Inventory @relation(fields:[organizationId,inventoryId],references:[organizationId,id])
+ quantity Int
+ token String @unique
+ deliveredAt DateTime?
+ tokenExpiresAt DateTime?
+ tokenNonce String?
+ movement StockMovement?
+ @@unique([organizationId,id])
+ @@unique([organizationId,requestId])
+}
+model Intake {
+ id String @id @default(uuid())
+ organizationId String
+ fields Json
+ confirmed Boolean @default(false)
+ createdAt DateTime @default(now())
+}
+model Audit {
+ id String @id @default(uuid())
+ organizationId String
+ actor String
+ actorName String?
+ actorRole String?
+ detail String?
+ action String
+ target String
+ reason String?
+ previousStatus String?
+ nextStatus String?
+ createdAt DateTime @default(now())
+ @@index([organizationId,createdAt])
+}
+
+model StockMovement {
+ id String @id @default(uuid())
+ organizationId String
+ inventoryId String
+ inventory Inventory @relation(fields:[organizationId,inventoryId],references:[organizationId,id])
+ allocationId String @unique
+ allocation Allocation @relation(fields:[organizationId,allocationId],references:[organizationId,id])
+ actor String
+ kind String
+ quantityDelta Int
+ quantityBefore Int
+ quantityAfter Int
+ createdAt DateTime @default(now())
+ @@unique([organizationId,allocationId])
+ @@index([organizationId,createdAt])
+ @@index([organizationId,inventoryId,createdAt])
+}
+
+model FinanceFund {
+ id String @id @default(uuid())
+ organizationId String
+ category String
+ name String
+ purpose String?
+ postingVersion Int @default(0)
+ campaigns FinanceCampaign[]
+ entries FinanceEntry[]
+ createdAt DateTime @default(now())
+ @@unique([organizationId,id])
+ @@unique([organizationId,category])
+}
+model FinanceDonor {
+ id String @id @default(uuid())
+ organizationId String
+ type String @default("INDIVIDUAL")
+ name String
+ email String?
+ phone String?
+ notes String?
+ active Boolean @default(true)
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ entries FinanceEntry[]
+ @@unique([organizationId,id])
+ @@index([organizationId,name])
+}
+model FinanceCampaign {
+ id String @id @default(uuid())
+ organizationId String
+ name String
+ description String?
+ fundId String
+ fund FinanceFund @relation(fields:[organizationId,fundId],references:[organizationId,id])
+ locationId String?
+ location Location? @relation(fields:[organizationId,locationId],references:[organizationId,id])
+ targetAmount Decimal @db.Decimal(18,2)
+ active Boolean @default(true)
+ createdAt DateTime @default(now())
+ entries FinanceEntry[]
+ @@unique([organizationId,id])
+ @@index([organizationId,active])
+}
+model FinanceEntry {
+ id String @id @default(uuid())
+ organizationId String
+ fundId String
+ fund FinanceFund @relation(fields:[organizationId,fundId],references:[organizationId,id])
+ donorId String?
+ donor FinanceDonor? @relation(fields:[organizationId,donorId],references:[organizationId,id])
+ campaignId String?
+ campaign FinanceCampaign? @relation(fields:[organizationId,campaignId],references:[organizationId,id])
+ locationId String?
+ location Location? @relation(fields:[organizationId,locationId],references:[organizationId,id])
+ kind String
+ direction String
+ channel String
+ amount Decimal? @db.Decimal(18,2)
+ quantity Int?
+ itemDescription String?
+ description String
+ purpose String?
+ reference String @unique
+ externalReference String?
+ actor String
+ postedAt DateTime @default(now())
+ requestKey String?
+ requestFingerprint String?
+ reversalOfId String? @unique
+ reversalOf FinanceEntry? @relation("FinanceReversal",fields:[organizationId,reversalOfId],references:[organizationId,id])
+ reversal FinanceEntry? @relation("FinanceReversal")
+ @@unique([organizationId,id])
+ @@unique([organizationId,reversalOfId])
+ @@unique([organizationId,requestKey])
+ @@index([organizationId,postedAt])
+ @@index([organizationId,fundId,channel])
+}

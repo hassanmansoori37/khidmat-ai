@@ -1,0 +1,11 @@
+# Deny everything, then allow only the locked compilation inputs. No secrets are part of a build context.
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!tsconfig.json
+!prisma/
+!prisma/schema.prisma
+!src/
+!src/*.ts
+src/*.test.ts

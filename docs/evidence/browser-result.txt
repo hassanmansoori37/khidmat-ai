@@ -1,0 +1,177 @@
+PASS Public / 1440
+PASS Public /apply 1440
+PASS Public /track 1440
+PASS Public /privacy 1440
+PASS Public /login 1440
+PASS Public / 390
+PASS Public /apply 390
+PASS Public /track 390
+PASS Public /privacy 390
+PASS Public /login 390
+PASS Admin real UI login
+PASS Staff /staff 1440
+PASS Staff /staff/requests 1440
+PASS Staff /staff/beneficiaries 1440
+PASS Staff /staff/vision 1440
+PASS Staff /staff/verify 1440
+PASS Staff /staff/predict 1440
+PASS Staff /staff/inventory 1440
+PASS Staff /staff/distribution 1440
+PASS Staff /staff/map 1440
+PASS Staff /staff/audit 1440
+PASS Staff /staff/copilot 1440
+PASS Staff /staff 390
+PASS Staff /staff/requests 390
+PASS Staff /staff/beneficiaries 390
+PASS Staff /staff/vision 390
+PASS Staff /staff/verify 390
+PASS Staff /staff/predict 390
+PASS Staff /staff/inventory 390
+PASS Staff /staff/distribution 390
+PASS Staff /staff/map 390
+PASS Staff /staff/audit 390
+PASS Staff /staff/copilot 390
+PASS Command center alert panel opens and closes
+PASS Map category filter and real refresh
+[
+  {
+    "name": "Public / 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /apply 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /track 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /privacy 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /login 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Public / 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /apply 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /track 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /privacy 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Public /login 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Admin real UI login",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/requests 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/beneficiaries 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/vision 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/verify 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/predict 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/inventory 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/distribution 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/map 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/audit 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/copilot 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/requests 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/beneficiaries 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/vision 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/verify 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/predict 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/inventory 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/distribution 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/map 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/audit 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff /staff/copilot 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Command center alert panel opens and closes",
+    "status": "PASS"
+  },
+  {
+    "name": "Map category filter and real refresh",
+    "status": "PASS"
+  }
+]
