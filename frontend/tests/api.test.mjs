@@ -56,3 +56,17 @@ test('Urdu interface catalog translates known labels without changing unknown na
  assert.equal(localizeUiLabel('Saira Demo',true),'Saira Demo');
  assert.equal(localizeUiLabel('constructor',true),'constructor');
 });
+
+test('Vercel public demo uses same-origin API proxy only with exact approved backend',async()=>{
+ const {resolveApiEndpoint}=await import('../src/api.ts');
+ const direct={VITE_PUBLIC_DEMO:'true',VITE_API_ORIGIN:'https://khidmat-ai-pakistan-api.vercel.app'};
+ const proxy={...direct,VITE_PUBLIC_API_PROXY:'true'};
+ assert.equal(resolveApiEndpoint('/public/demo',proxy),'/api/v1/public/demo');
+ assert.equal(resolveApiEndpoint('/auth/login',proxy),'/api/v1/auth/login');
+ assert.equal(resolveApiEndpoint('/analytics/demand-map?type=FOOD',proxy),'/api/v1/analytics/demand-map?type=FOOD');
+ assert.equal(resolveApiEndpoint('/health',direct),'https://khidmat-ai-pakistan-api.vercel.app/api/v1/health');
+ assert.equal(resolveApiEndpoint('/health',{}),'/api/v1/health');
+ assert.throws(()=>resolveApiEndpoint('/health',{...proxy,VITE_API_ORIGIN:'https://untrusted.example'}),/approved/);
+ assert.throws(()=>resolveApiEndpoint('/health',{...proxy,VITE_PUBLIC_DEMO:'false'}),/approved/);
+ assert.throws(()=>resolveApiEndpoint('//untrusted.example',proxy),/Invalid/);
+});

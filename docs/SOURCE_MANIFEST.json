@@ -104,7 +104,7 @@
     "frontend/src/MapView.tsx": "c394644cb01666b7296814637323be73171c68c0030369bcf49537d03d54803e",
     "frontend/src/Phase2.tsx": "6dbfc7fe6f33ca93399637ab2530b9b7572e7f80829c3612066b74750da2c4dc",
     "frontend/src/PublicDemoMode.tsx": "53706f890852b8300b39bbcd298bc34eff150314b92a5bc7c10b5e880faea111",
-    "frontend/src/api.ts": "0646091f7ae6252095d9046ce50f37b2a9ddf7f3cfb65de68879a9cb274b6a61",
+    "frontend/src/api.ts": "5f6b2b19bbbe117ba862d38b0471c9b1d6bcff62177e5e98b440daac00554072",
     "frontend/src/enterprise-base.css": "b879d69755cb4cca2742346d6187fd526252e63eef2efa8a93628108ed555792",
     "frontend/src/final-density.css": "c6d97bf9e2e9273638ac6cd9dec62ece904ad77f9886e908baa6ea6872a20bab",
     "frontend/src/final-release-ui.css": "83333bdaefbc6ea15ea434bb8f11ea18560d8967288da0b4d63e27826a7a50ba",
@@ -120,10 +120,10 @@
     "frontend/src/styles.css": "f5fe2cd592ed5aad49794d02b7c9438b736bb19c78c716e2ba72422021f53f9d",
     "frontend/src/ui-copy.ts": "4b29feb4e2791a47a03a9824d1ff306279ec4fe8b4ca52f032239765764af044",
     "frontend/src/ui-localization.ts": "6aedac52a4314a352a887855bc60a23fd7c08647b3713f8279893e6078e05123",
-    "frontend/tests/api.test.mjs": "3700e6a39874bba497e53bf69bca7ad5f7360655cd7d3cb7cd2278a67a0ca977",
+    "frontend/tests/api.test.mjs": "40f8be0305d90d875c655371e6da55d056bcca2d2860398f6f5ac8bd9e842a2a",
     "frontend/tsconfig.json": "814d2e79b73859bc6ef296f5ed1102ca6678d96880fdd2fbbaad8eedb7c051ea",
-    "frontend/vercel.json": "c19281509a45e5e1d1e6687d464e68f276bdabb8bf048ae8d025b28fae7ea2de",
-    "frontend/vite.config.ts": "0c50875c1f9dcc2c0cbb09f69941b262f7d170b3962224c58fc2340a99b4ba82",
+    "frontend/vercel.json": "7584ee6147a5c83744bea933e4f242721839a3f8c328d531d9ce7daae4da8d21",
+    "frontend/vite.config.ts": "3f17893a8f1cef508b7cbeecef8087f817d4a670530c174a0221addb89d375ae",
     "render.yaml": "2a0591d764bf64e891397d5884fa27051960b6447f5e1a701870e6ec737d343e"
   }
 }

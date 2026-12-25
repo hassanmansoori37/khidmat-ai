@@ -25,6 +25,9 @@ export default defineConfig(({command,mode})=>{
  if(command==='build'&&(processEnv?.VERCEL==='1'||processEnv?.KHIDMAT_REQUIRE_PUBLIC_DEMO==='1')&&!hosted)throw new Error('Vercel builds require VITE_PUBLIC_DEMO=true. The private local workflow is not a hosted target.');
  if(env.VITE_PUBLIC_DEMO!==undefined&&!['true','false'].includes(env.VITE_PUBLIC_DEMO))throw new Error('Invalid VITE_PUBLIC_DEMO flag.');
  if(env.VITE_API_ORIGIN&&!hosted)throw new Error('External API origin allowed only for fictional public demo mode.');
+ const useProxy=env.VITE_PUBLIC_API_PROXY==='true';
+ if(env.VITE_PUBLIC_API_PROXY!==undefined&&!['true','false'].includes(env.VITE_PUBLIC_API_PROXY))throw new Error('Invalid public API proxy flag.');
+ if(useProxy&&(!hosted||env.VITE_API_ORIGIN!=='https://khidmat-ai-pakistan-api.vercel.app'))throw new Error('Public API proxy requires approved hosted backend.');
  const hostedPlugin=hosted?publicDemoCsp(exactHttpsOrigin(env.VITE_API_ORIGIN)):null;
  return {plugins:[react(),tailwind(),hostedPlugin],server:{host:'127.0.0.1',port:5340,strictPort:true,proxy},preview:{host:'127.0.0.1',port:5340,strictPort:true,proxy}};
 });

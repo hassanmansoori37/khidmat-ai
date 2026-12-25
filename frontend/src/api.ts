@@ -1,4 +1,4 @@
-type PublicBuildEnv={VITE_API_ORIGIN?:string;VITE_PUBLIC_DEMO?:string};
+type PublicBuildEnv={VITE_API_ORIGIN?:string;VITE_PUBLIC_DEMO?:string;VITE_PUBLIC_API_PROXY?:string};
 const env=(import.meta as ImportMeta&{env?:PublicBuildEnv}).env||{};
 /** An optional hosted origin is public configuration, never credentials. Local Vite keeps same-origin proxying. */
 export function validateApiOrigin(raw:unknown):string {
@@ -9,12 +9,20 @@ export function validateApiOrigin(raw:unknown):string {
  return u.origin;
 }
 export const publicDemoBuild=env.VITE_PUBLIC_DEMO==='true';
-function endpoint(path:string){if(!path.startsWith('/')||path.startsWith('//'))throw new Error('Invalid API request path.');const origin=validateApiOrigin(env.VITE_API_ORIGIN);if(publicDemoBuild&&!origin)throw new Error('Hosted demo API origin is not configured.');return origin+'/api/v1'+path}
+/** Only Vercel's explicitly enabled hosted build uses a fixed same-origin reverse proxy. */
+export function resolveApiEndpoint(path:string,config:PublicBuildEnv):string {
+ if(!path.startsWith('/')||path.startsWith('//')||path.includes('\\'))throw new Error('Invalid API request path.');
+ const origin=validateApiOrigin(config.VITE_API_ORIGIN), hosted=config.VITE_PUBLIC_DEMO==='true', proxy=config.VITE_PUBLIC_API_PROXY==='true';
+ if(hosted&&!origin)throw new Error('Hosted demo API origin is not configured.');
+ if(proxy&&(!hosted||origin!=='https://khidmat-ai-pakistan-api.vercel.app'))throw new Error('Public API proxy requires the approved hosted backend.');
+ return (proxy?'':origin)+'/api/v1'+path;
+}
+function endpoint(path:string){return resolveApiEndpoint(path,env)}
 let token=sessionStorage.getItem('khidmat-session')||'';
 export function setToken(value:string){token=value;value?sessionStorage.setItem('khidmat-session',value):sessionStorage.removeItem('khidmat-session')}
 export function hasToken(){return !!token}
 export async function api<T=any>(path:string,body?:unknown,method?:string):Promise<T>{
- const res=await fetch(endpoint(path),{method:method||(body===undefined?'GET':'POST'),headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(body!==undefined?{body:JSON.stringify(body)}:{})});
+ const res=await fetch(endpoint(path),{cache:'no-store',method:method||(body===undefined?'GET':'POST'),headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(body!==undefined?{body:JSON.stringify(body)}:{})});
  const isJson=/(^|\s|;)application\/(?:[\w.+-]+\+)?json(?:\s|;|$)/i.test(res.headers.get('content-type')||'');
  const data=isJson?await res.json().catch(()=>null):null;
  if(!res.ok)throw new Error(Array.isArray(data?.message)?data.message.join(', '):typeof data?.message==='string'?data.message:('Request failed ('+res.status+')'));
@@ -24,7 +32,7 @@ export async function api<T=any>(path:string,body?:unknown,method?:string):Promi
 export function rows(value:any):any[]{return Array.isArray(value)?value:Array.isArray(value?.items)?value.items:[]}
 export function errorText(e:unknown){return e instanceof Error?e.message:'Unable to complete the request.'}
 export async function apiText(path:string):Promise<string>{
- const res=await fetch(endpoint(path),{headers:token?{Authorization:'Bearer '+token}:{}});
+ const res=await fetch(endpoint(path),{cache:'no-store',headers:token?{Authorization:'Bearer '+token}:{}});
  if(!res.ok)throw new Error('Export failed ('+res.status+')');
  if(!(res.headers.get('content-type')||'').includes('text/csv'))throw new Error('Unexpected export format');
  return await res.text();
