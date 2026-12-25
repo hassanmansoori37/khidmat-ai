@@ -4,11 +4,22 @@
 
 CodeStorm Hack Day Karachi · Task 6 — Food and Welfare (Khidmat)
 
+**Submitted release:** [v1.0.1-hackathon-live](https://github.com/hassanmansoori37/khidmat-ai/tree/v1.0.1-hackathon-live), commit `68d23a6`. This separate improvement candidate is not part of the submitted release and is not deployed unless event rules permit it.
+
 **Live fictional judge demo:** [Khidmat AI](https://khidmat-ai-pakistan.vercel.app/) · [Judge sign-in](https://khidmat-ai-pakistan.vercel.app/login) · [API health](https://khidmat-ai-pakistan-api.vercel.app/api/v1/health). The demo card provides dedicated public read-only credentials.
 
 Khidmat AI connects assistance applications, human verification, center-level meal planning, resource matching, accountable delivery, donor relations and a PKR financial subledger. It is an integrated humanitarian technology prototype with a React citizen experience and an operations Command Center backed by NestJS and PostgreSQL.
 
 > **Fictional hackathon demonstration, not a live welfare service.** No official government/NGO partnership, measured real-world impact, production certification, commercial accounting compliance or transfer of real money is claimed. Never enter real beneficiary, donor or staff details.
+
+## Challenge-focused workflows
+
+1. Register food, ration or medical assistance requests and follow their status in the private operational demo.
+2. Identify possible duplicate beneficiary records using explainable, rule-based evidence; never deny assistance automatically.
+3. Estimate tomorrow’s meal demand for each center, compare against stock and explain potential shortages using recorded demand rather than an AI-generated guess.
+4. Bonus: Gemini Vision extracts fields from a fictional paper form in the private operational demo for human confirmation.
+
+The public judge account demonstrates the database-backed read-only versions of the supported workflows. Do not enter real data.
 
 ## Explore the product
 
@@ -62,6 +73,10 @@ The owner confirmed Phase 5 Windows install, **38/38 backend and 9/9 frontend te
 In backend: `npm test`, `npm run build`. In frontend: `npm test`, `npm run lint`, `npm run build`. Test scripts under `demo/` can alter fictional records; never run them against a real or accepted demo database. The [Phase 5 report](docs/PHASE5_REPORT.md) records tested decimal reconciliation, isolation, ledger constraints, browser workflows and known limitations. [Final release evidence](docs/FINAL_RELEASE.md) reports actual latest results and publication state. Historical reports under `docs/` are evidence from earlier release candidates, not claims about the final public build. 
 
 **Three-minute demo:** start with the public landing → show command-center live aggregate counts → private local Vision extraction of `demo/fictional-paper-form.png` and human review → Verify, Predict and a center shortage → resource matching and one-time QR verification → finance campaign, restricted fund and exact ledger balances → private local aggregate Copilot. For a public demo, use the displayed restricted judge account to explore read-only synthetic modules, not to enter real details or execute mutations. See [judge demo guide](docs/JUDGE_DEMO.md).
+
+## AI use and project attribution
+
+AI coding assistance was used for architecture exploration, implementation, UI and testing support. Google Gemini is integrated server-side in the private operational prototype for fictional paper-form extraction and aggregate Copilot guidance. The application also combines conventional statistical forecasts, explicit fuzzy-matching rules and database integrity safeguards; those are not misrepresented as Gemini output. The owner confirmed real private Gemini calls in the accepted local release; hosted public calls are intentionally disabled. The project owner should identify actual team members and their real contributions in the event submission.
 
 ## Deployment and repository hygiene
 

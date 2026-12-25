@@ -1,0 +1,26 @@
+Khidmat AI — isolated post-submission candidate acceptance, 25 Dec 2026
+Baseline 68d23a6e4a7c98d94b96165bbba9e790dcd91491
+NOT deployed or submitted. Synthetic fixtures only.
+
+PASS backend production build; 45/45 unit checks
+PASS frontend typecheck and production build; 12/12 unit checks
+PASS real isolated PostgreSQL API integration 15/15 (read-only regression including role restrictions, invalid input, exact finance and no unexpected data changes)
+PASS real local browser baseline 82/82 (desktop/tablet/mobile)
+PASS real finance browser acceptance 48/48 (donor/campaign, posted donation, restricted funds, decimal totals, reversal, printable receipt, CSV, responsive layouts, role denial)
+PASS intelligence browser acceptance 14/14 distinct checks (13 passed in final suite and 1 harness selector issue passed on focused rerun; numbered actual center markers, Enter keyboard activation, fit visible, category/date, RTL, real-data fallback)
+PASS final judge guide/browser 25/25 (visible demo credentials, copy, click login, show/hide, restricted paths, stage-local citizen flow, no fabricated AI or disallowed API)
+PASS combined local browser 169/169
+PASS separate two-origin HTTPS hosted-shaped browser acceptance 12/12; SELECT-only runtime; 15 canonical table hashes unchanged
+PASS final hosted assets checked: 15 files, no secret-pattern or private-artifact flags
+PASS exact final local frontend entry index-DXm_yClp.js
+SHA256 a6f964227a8cf578597475329c87fd482475aad2dfd420d16e3c76dc88e66275
+Backend and both lockfiles source unchanged. No new dependencies.
+Full frontend dependency audit: zero findings. Audited backend production runtime: zero findings; optional/development Prisma CLI dependency chain retains four high advisory nodes.
+
+Live read-only incident diagnosis:
+PASS independent public frontend HTTP 200
+PASS exact login preflight HTTP 204 and correct CORS origin
+PASS health HTTP 200, DB connected
+PASS fresh browser public one-click judge login and /staff dashboard
+No source/config/deployment/database changes were performed. Owner-device failure not reproduced independently.
+Live Gemini on cloud candidate, physical camera, network-specific map tiles, commercial multi-tenant certification and user device recovery remain unverified. Earlier user-confirmed local live Gemini and submitted live map evidence are not new candidate AI tests.

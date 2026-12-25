@@ -46,3 +46,13 @@ test('successful HTML or malformed JSON cannot be accepted as a successful API o
  globalThis.fetch=async()=>new Response('{malformed',{headers:{'content-type':'application/json'}});
  await assert.rejects(api('/health'),/Unexpected API response/);
 });
+
+test('Urdu interface catalog translates known labels without changing unknown names, records or English',async()=>{
+ const {localizeUiLabel}=await import('../src/ui-copy.ts');
+ assert.equal(localizeUiLabel('Khidmat Intelligence Engine',true),'خدمت کا ذہین نظام');
+ assert.equal(localizeUiLabel('Match score',true),'مماثلت کا اسکور');
+ assert.equal(localizeUiLabel('Requested',true),'درخواست کردہ');
+ assert.equal(localizeUiLabel('Requests',false),'Requests');
+ assert.equal(localizeUiLabel('Saira Demo',true),'Saira Demo');
+ assert.equal(localizeUiLabel('constructor',true),'constructor');
+});
