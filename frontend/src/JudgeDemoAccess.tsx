@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import {ArrowRight,Copy,ShieldCheck,LayoutDashboard,MapPin,WalletCards,LoaderCircle,RefreshCw} from 'lucide-react';
-import {api,errorText,publicDemoBuild} from './api';
+import {api,errorText,publicDemoBuild,ApiDeadlineError} from './api';
 import {useLanguage} from './Language';
 
 type DemoCredentials={enabled:true;email:string;password:string};
@@ -34,7 +34,7 @@ export function JudgeDemoAccess({busy,demoBusy=busy,onLogin}:{busy:boolean;demoB
   async function signIn(){
     if(!demo||busy)return;
     setError('');
-    try{await onLogin(demo.email,demo.password)}catch(e){setError(errorText(e))}
+    try{await onLogin(demo.email,demo.password)}catch(e){setError(e instanceof ApiDeadlineError?t('Service response timed out. Please retry.','سروس کے جواب کا وقت ختم ہو گیا۔ دوبارہ کوشش کریں۔'):errorText(e))}
   }
   return <section className="judge-demo-card" aria-labelledby="judge-demo-title">
     <div className="judge-demo-heading"><span className="tile-icon"><ShieldCheck size={20}/></span><div><span className="eyebrow">{t('FICTIONAL DATA · READ ONLY','فرضی ڈیٹا · صرف مشاہدہ')}</span><h2 id="judge-demo-title">{t('Judge Demo Access','ججز کے لیے مظاہرہ')}</h2></div></div>

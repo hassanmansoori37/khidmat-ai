@@ -70,3 +70,19 @@ test('Vercel public demo uses same-origin API proxy only with exact approved bac
  assert.throws(()=>resolveApiEndpoint('/health',{...proxy,VITE_PUBLIC_DEMO:'false'}),/approved/);
  assert.throws(()=>resolveApiEndpoint('//untrusted.example',proxy),/Invalid/);
 });
+
+
+test('public access deadline is bounded, route-specific, excludes private builds and never auto-retries',async()=>{
+ const {accessDeadlineFor,ApiDeadlineError}=await import('../src/api.ts');
+ assert.equal(accessDeadlineFor('/public/demo',true),35000);assert.equal(accessDeadlineFor('/auth/login',true),35000);assert.equal(accessDeadlineFor('/public/demo',false),undefined);assert.equal(accessDeadlineFor('/auth/login',false),undefined);assert.equal(accessDeadlineFor('/requests',true),undefined);
+ let calls=0;globalThis.fetch=async(path,options)=>{calls++;assert.ok(options.signal);return await new Promise((_,reject)=>options.signal.addEventListener('abort',()=>reject(new DOMException('aborted','AbortError')),{once:true}));};
+ await assert.rejects(api('/public/demo',undefined,undefined,25),ApiDeadlineError);assert.equal(calls,1);
+ globalThis.fetch=async()=>new Response(JSON.stringify({enabled:true}),{headers:{'content-type':'application/json'}});assert.deepEqual(await api('/public/demo',undefined,undefined,500),{enabled:true});
+});
+test('public deadline covers stalled JSON bodies and does not hide ordinary status errors',async()=>{
+ const {ApiDeadlineError}=await import('../src/api.ts');
+ globalThis.fetch=async(path,options)=>({ok:true,status:200,headers:new Headers({'content-type':'application/json'}),json:()=>new Promise((_,reject)=>options.signal.addEventListener('abort',()=>reject(new DOMException('aborted','AbortError')),{once:true}))});
+ await assert.rejects(api('/auth/login',{},undefined,25),ApiDeadlineError);
+ globalThis.fetch=async()=>new Response(JSON.stringify({message:'Invalid credentials'}),{status:401,headers:{'content-type':'application/json'}});
+ await assert.rejects(api('/auth/login',{},undefined,500),/Invalid credentials/);
+});

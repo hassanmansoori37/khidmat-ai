@@ -21,13 +21,28 @@ function endpoint(path:string){return resolveApiEndpoint(path,env)}
 let token=sessionStorage.getItem('khidmat-session')||'';
 export function setToken(value:string){token=value;value?sessionStorage.setItem('khidmat-session',value):sessionStorage.removeItem('khidmat-session')}
 export function hasToken(){return !!token}
-export async function api<T=any>(path:string,body?:unknown,method?:string):Promise<T>{
- const res=await fetch(endpoint(path),{cache:'no-store',method:method||(body===undefined?'GET':'POST'),headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(body!==undefined?{body:JSON.stringify(body)}:{})});
- const isJson=/(^|\s|;)application\/(?:[\w.+-]+\+)?json(?:\s|;|$)/i.test(res.headers.get('content-type')||'');
- const data=isJson?await res.json().catch(()=>null):null;
- if(!res.ok)throw new Error(Array.isArray(data?.message)?data.message.join(', '):typeof data?.message==='string'?data.message:('Request failed ('+res.status+')'));
- if(!isJson||data===null||typeof data!=='object')throw new Error('Unexpected API response. Check service connectivity.');
- return data as T;
+/** The hosted public function has a 30-second server limit. A stalled network must not hold
+ * the Judge access card or sign-in controls indefinitely. Never auto-retry a login. */
+export const PUBLIC_ACCESS_TIMEOUT_MS=35_000;
+export function accessDeadlineFor(path:string,hosted:boolean):number|undefined {
+ return hosted&&(path==='/public/demo'||path==='/auth/login')?PUBLIC_ACCESS_TIMEOUT_MS:undefined;
+}
+export class ApiDeadlineError extends Error {
+ constructor(){super('Service response timed out. Please retry.');this.name='ApiDeadlineError';}
+}
+export async function api<T=any>(path:string,body?:unknown,method?:string,deadlineMs=accessDeadlineFor(path,publicDemoBuild)):Promise<T>{
+ const deadline=deadlineMs===undefined?undefined:new AbortController();
+ const timer=deadline?setTimeout(()=>deadline.abort(),deadlineMs):undefined;
+ try{
+  const res=await fetch(endpoint(path),{cache:'no-store',method:method||(body===undefined?'GET':'POST'),headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(body!==undefined?{body:JSON.stringify(body)}:{}),...(deadline?{signal:deadline.signal}:{})});
+  const isJson=/(^|\s|;)application\/(?:[\w.+-]+\+)?json(?:\s|;|$)/i.test(res.headers.get('content-type')||'');
+  const data=isJson?await res.json().catch(()=>null):null;
+  if(deadline?.signal.aborted)throw new ApiDeadlineError();
+  if(!res.ok)throw new Error(Array.isArray(data?.message)?data.message.join(', '):typeof data?.message==='string'?data.message:('Request failed ('+res.status+')'));
+  if(!isJson||data===null||typeof data!=='object')throw new Error('Unexpected API response. Check service connectivity.');
+  return data as T;
+ }catch(error){if(deadline?.signal.aborted)throw new ApiDeadlineError();throw error;}
+ finally{if(timer!==undefined)clearTimeout(timer);}
 }
 export function rows(value:any):any[]{return Array.isArray(value)?value:Array.isArray(value?.items)?value.items:[]}
 export function errorText(e:unknown){return e instanceof Error?e.message:'Unable to complete the request.'}
