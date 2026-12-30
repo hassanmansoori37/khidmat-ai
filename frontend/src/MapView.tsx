@@ -65,7 +65,11 @@ function AccessibleCenter({center,selected,onCenter}:{center:Positioned;selected
    <Popup><div className="intel-map-popup"><b dir="auto">{center.record.name}</b><p>{center.count} {ui('requests')} · {ui(risk?'Shortage recorded':'No shortage recorded')}</p><button className="btn secondary small" onClick={()=>onCenter(center.record)}>{ui('Inspect center details')}</button></div></Popup>
  </CircleMarker>;
 }
-export default function MapView({centers,onCenter,selectedId}:{centers:any[],onCenter:(c:any)=>void;selectedId?:string|null}){
+function ZoomRequestedCenter({position,version}:{position:[number,number]|null;version:number|undefined}){
+ const map=useMap(),coordinates=position?position.join(','):'';
+ useEffect(()=>{if(position&&version!==undefined)map.setView(position,Math.max(14,map.getZoom()),{animate:false})},[map,coordinates,version]);return null;
+}
+export default function MapView({centers,onCenter,selectedId,zoomRequest}:{centers:any[],onCenter:(c:any)=>void;selectedId?:string|null;zoomRequest?:{id:string;number:number}|null}){
  const ui=useIntelText(),{t}=useLanguage();
  const [status,setStatus]=useState<'loading'|'available'|'partial'|'unavailable'>('loading'),[fitVersion,setFitVersion]=useState(0);
  const counts=useRef({loaded:0,failed:0}),timeout=useRef<number|undefined>(undefined);
@@ -94,6 +98,7 @@ export default function MapView({centers,onCenter,selectedId}:{centers:any[],onC
    <ZoomControl zoomInTitle={t('Zoom in','نقشہ بڑا کریں')} zoomOutTitle={t('Zoom out','نقشہ چھوٹا کریں')}/>
    <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" eventHandlers={tileEvents}/>
    <FitCenters positions={positioned.map(d=>d.position)} version={fitVersion}/>
+   <ZoomRequestedCenter position={positioned.find(c=>c.id===zoomRequest?.id)?.position||null} version={zoomRequest?.number}/>
    {positioned.map(d=><AccessibleCenter key={d.id} center={d} selected={d.record.id===selectedId} onCenter={onCenter}/>)}
   </MapContainer>
   </div>

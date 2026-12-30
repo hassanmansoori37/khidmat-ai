@@ -6,7 +6,9 @@ import {
   X, CircleHelp, LocateFixed, MessageSquare, Activity
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { api, rows, errorText, apiText } from './api';
+import { api, rows, errorText, apiText, publicDemoBuild } from './api';
+import {PublicCenterSearch,PublicNearbyCenters} from './PublicCenterLocator';
+import {filterRecordedCenters} from './public-center-locator';
 import {useLanguage} from './Language';
 import {useIntelText,localIntelDate} from './intelligence-copy';
 import './intelligence-next.css';
@@ -193,11 +195,15 @@ export function CommandCenter({readOnly=false}:{readOnly?:boolean}) {
 export function DemandMapPage({ role }: { role?: string }) {
   const {t,urdu}=useLanguage(),ui=useIntelText();
   const [type, setType] = useState(''), [from, setFrom] = useState(''), [to, setTo] = useState(''), [query, setQuery] = useState(''), [selectedId, setSelectedId] = useState<string | null>(null), [exportError, setExportError] = useState(''), [filterError,setFilterError]=useState(''), [exporting, setExporting] = useState(false), q = useLive('/analytics/demand-map' + query, 30000);
-  const detailsRef = useRef<HTMLElement | null>(null);
-  const centers = rows(q.data), selected = centers.find(c => c.id === selectedId);
-  function selectCenter(id: string, reveal = false) {
-    setSelectedId(id);
-    if (reveal) detailsRef.current?.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+  const detailsRef = useRef<HTMLElement | null>(null), focusCounter=useRef(0);
+  const publicLocator=publicDemoBuild&&role==='DEMO_VIEWER';
+  const [centerQuery,setCenterQuery]=useState(''),[zoomRequest,setZoomRequest]=useState<{id:string;number:number}|null>(null);
+  const allCenters=rows(q.data), centers=publicLocator?filterRecordedCenters(allCenters,centerQuery):allCenters, selected=centers.find(c=>c.id===selectedId);
+  function changeCenterQuery(text:string){setCenterQuery(text.slice(0,80));setSelectedId(null);setZoomRequest(null)}
+  function selectCenter(id: string, reveal = false, zoom = false) {
+    if(!centers.some(c=>c.id===id))return;
+    setSelectedId(id);if(zoom)setZoomRequest({id,number:++focusCounter.current});
+    if(reveal) requestAnimationFrame(()=>{detailsRef.current?.focus({preventScroll:true});detailsRef.current?.scrollIntoView({block:'nearest',behavior:'auto'});});
   }
   const areaCounts = Array.from(centers.reduce((a:Map<string,number>,c:any)=>{const key=c.area||ui('Area unspecified');a.set(key,(a.get(key)||0)+Number(c.count||0));return a;},new Map<string,number>()).entries()) as [string,number][];
   function filter() {
@@ -207,9 +213,9 @@ export function DemandMapPage({ role }: { role?: string }) {
     if (type) params.set('type', type);
     if (from) params.set('from', from);
     if (to) params.set('to', to);
-    setSelectedId(null); setQuery(params.size ? '?' + params.toString() : '');
+    setSelectedId(null);setZoomRequest(null);setCenterQuery(''); setQuery(params.size ? '?' + params.toString() : '');
   }
-  function resetFilters(){setType('');setFrom('');setTo('');setQuery('');setSelectedId(null);setFilterError('')}
+  function resetFilters(){setType('');setFrom('');setTo('');setQuery('');setSelectedId(null);setZoomRequest(null);setCenterQuery('');setFilterError('')}
   async function exportCsv() {
     setExporting(true); setExportError('');
     try { download(await apiText('/analytics/export' + query), 'khidmat-aggregate-demand.csv', 'text/csv;charset=utf-8'); }
@@ -237,17 +243,19 @@ export function DemandMapPage({ role }: { role?: string }) {
         <label>{t("To date","آخری تاریخ")}<input type="date" value={to} onChange={e => setTo(e.target.value)} min={from || undefined} /></label>
         <button className="btn primary"><Filter size={16} /> {t("Apply filters","فلٹر لاگو کریں")}</button><button type="button" className="btn secondary" disabled={q.busy} onClick={q.reload}><RefreshCw size={16} className={q.busy ? 'intel-spin' : ''} />{t("Refresh","تازہ کریں")}</button>
       </form>
-      <div className="intel-active-filter"><span className="intel-active-dot"/><b>{t("Showing:","دکھائی جا رہی ہیں:")}</b> {applied.get('type') ? ui(pretty(applied.get('type'))) : t('All categories','تمام اقسام')}{applied.get('from')&&<span>· {ui('From:')} <bdi>{applied.get('from')}</bdi></span>}{applied.get('to')&&<span>· {ui('To:')} <bdi>{applied.get('to')}</bdi></span>}{query&&<button className="btn secondary small" type="button" onClick={resetFilters}><X size={15}/>{ui('Reset filters')}</button>}</div>
+      {publicLocator&&<PublicCenterSearch query={centerQuery} centers={centers} disabled={!q.data||!!q.error} onQuery={changeCenterQuery} onSelect={id=>selectCenter(id,true,true)}/>}
+      <div className="intel-active-filter"><span className="intel-active-dot"/><b>{t("Showing:","دکھائی جا رہی ہیں:")}</b> {applied.get('type') ? ui(pretty(applied.get('type'))) : t('All categories','تمام اقسام')}{applied.get('from')&&<span>· {ui('From:')} <bdi>{applied.get('from')}</bdi></span>}{applied.get('to')&&<span>· {ui('To:')} <bdi>{applied.get('to')}</bdi></span>}{(query||centerQuery)&&<button className="btn secondary small" type="button" onClick={resetFilters}><X size={15}/>{ui('Reset filters')}</button>}</div>
     </section>
+    {publicLocator&&!q.error&&<PublicNearbyCenters centers={centers} onSelect={id=>selectCenter(id,true,true)}/>}
     <div className="intel-map-workspace">
       <section className="panel intel-panel intel-map-panel">
         <PanelHead icon={LocateFixed} title="Pressure map" hint="Select a labeled center to inspect its demand.">
           <span className="map-legend"><i className="legend-low" /> {t("No shortage","کمی نہیں")} <i className="legend-high" /> {ui("Shortage")}</span>
         </PanelHead>
-        <Suspense fallback={<div className="intel-map-loading" role="status">{t("Loading map…","نقشہ لوڈ ہو رہا ہے…")}</div>}><MapView centers={centers} selectedId={selectedId} onCenter={c => selectCenter(c.id,window.matchMedia('(max-width: 900px)').matches)} /></Suspense>
+        <Suspense fallback={<div className="intel-map-loading" role="status">{t("Loading map…","نقشہ لوڈ ہو رہا ہے…")}</div>}><MapView centers={centers} selectedId={selectedId} zoomRequest={zoomRequest} onCenter={c => selectCenter(c.id,window.matchMedia('(max-width: 900px)').matches)} /></Suspense>
         <p className="intel-map-note"><Info size={16}/> {ui('Marker size reflects aggregate center request count. These are center-level pressure markers, not a continuous heatmap or household locations. If map tiles fail, the center table remains available.')}</p>
       </section>
-      <section ref={detailsRef} className="panel intel-panel intel-center-panel">
+      <section ref={detailsRef} tabIndex={-1} aria-label={ui("Center details")} className="panel intel-panel intel-center-panel">
         <PanelHead icon={MapPin} title="Center details" hint="Current category-level records" />
         {selected ? <div className="intel-selected-center">
           <div className="intel-selected-head"><div><span className="eyebrow">{t("SELECTED CENTER","منتخب مرکز")}</span><h3>{selected.name}</h3><p>{selected.area} · {selected.count} {ui('requests')}</p></div><button className="btn secondary small" aria-label={t("Close details","تفصیلات بند کریں")} onClick={() => setSelectedId(null)}><X size={15}/> {t("Close details","تفصیلات بند کریں")}</button></div>
