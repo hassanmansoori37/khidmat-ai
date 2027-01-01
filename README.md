@@ -4,13 +4,13 @@
 
 CodeStorm Hack Day Karachi · Task 6 — Food and Welfare (Khidmat)
 
-**Submitted release:** [v1.0.1-hackathon-live](https://github.com/hassanmansoori37/khidmat-ai/tree/v1.0.1-hackathon-live), commit `68d23a6`. This separate improvement candidate is not part of the submitted release and is not deployed unless event rules permit it.
+**Submitted release:** [v1.0.1-hackathon-live](https://github.com/hassanmansoori37/khidmat-ai/tree/v1.0.1-hackathon-live), commit `68d23a6`. The original submitted release is preserved. The current main branch is the non-commercial personal portfolio demonstration.
 
-**Live fictional judge demo:** [Khidmat AI](https://khidmat-ai-pakistan.vercel.app/) · [Judge sign-in](https://khidmat-ai-pakistan.vercel.app/login) · [API health](https://khidmat-ai-pakistan-api.vercel.app/api/v1/health). The demo card provides dedicated public read-only credentials.
+**Live fictional portfolio demo:** [Khidmat AI](https://khidmat-ai-pakistan.vercel.app/) · [Demo sign-in](https://khidmat-ai-pakistan.vercel.app/login) · [API health](https://khidmat-ai-pakistan-api.vercel.app/api/v1/health). The demo card provides dedicated public read-only credentials.
 
 Khidmat AI connects assistance applications, human verification, center-level meal planning, resource matching, accountable delivery, donor relations and a PKR financial subledger. It is an integrated humanitarian technology prototype with a React citizen experience and an operations Command Center backed by NestJS and PostgreSQL.
 
-> **Fictional hackathon demonstration, not a live welfare service.** No official government/NGO partnership, measured real-world impact, production certification, commercial accounting compliance or transfer of real money is claimed. Never enter real beneficiary, donor or staff details.
+> **Fictional personal portfolio demonstration, not a live welfare service.** No official government/NGO partnership, measured real-world impact, production certification, commercial accounting compliance or transfer of real money is claimed. Never enter real beneficiary, donor or staff details.
 
 ## Challenge-focused workflows
 
@@ -19,7 +19,7 @@ Khidmat AI connects assistance applications, human verification, center-level me
 3. Estimate tomorrow’s meal demand for each center, compare against stock and explain potential shortages using recorded demand rather than an AI-generated guess.
 4. Bonus: Gemini Vision extracts fields from a fictional paper form in the private operational demo for human confirmation.
 
-The public judge account demonstrates the database-backed read-only versions of the supported workflows. Do not enter real data.
+The public Demo Account demonstrates database-backed read-only versions of supported workflows. Explore the Command Center, map center locator, forecasting, requests, beneficiary verification, inventory and finance; download a strictly aggregate fictional dashboard summary CSV. Do not enter real data.
 
 ## Explore the product
 
@@ -28,7 +28,7 @@ The public judge account demonstrates the database-backed read-only versions of 
 | Public & citizen | Responsive landing, local food/ration/medical intake, private reference + tracking-secret timeline, pickup center, QR aid pass and receipt. |
 | Command Center | Database-driven KPIs and alerts, assistance queue, beneficiary records, explainable duplicate review, meal forecasting, demand and stock map, matching, allocation, distribution, audit history. |
 | Donors & finance | Individual/corporate profiles, cash/bank/in-kind recording, funds and campaigns, exact PKR posting, restricted purposes, expenses, immutable reversals, fund balances, monthly chart, CSV and printable receipt. |
-| Security | Organization-scoped authorization and relationships, transaction-backed stock/finance integrity, session revocation, expiring single-use QR passes, redacted logging and a restricted synthetic judge organization. |
+| Security | Organization-scoped authorization and relationships, transaction-backed stock/finance integrity, session revocation, expiring single-use QR passes, redacted logging and a restricted synthetic demo organization. |
 
 ### Khidmat Intelligence Engine
 
@@ -38,9 +38,9 @@ The public judge account demonstrates the database-backed read-only versions of 
 - **Match:** rule-based stock/quantity/category/location recommendation; staff confirmation and transactional stock movement.
 - **Copilot:** real read-only Gemini aggregate operations guidance in the private local release. No raw beneficiary identifiers, contacts, notes or pass tokens sent to Gemini.
 
-### Public judge mode versus private local operations
+### Public Demo Account versus private local operations
 
-The public judge account belongs to a separate synthetic organization and is **read-only**, not a public administrator. Hosted demo mode denies collection of real intake data, private tracking, staff/administrator access, all financial and welfare mutations, and direct AI calls. It uses a new isolated fictional PostgreSQL database, a SELECT-only runtime role, verified TLS and an allowlisted HTTPS frontend. No existing Windows data or private API key is migrated. The dedicated judge credentials are intentionally provided by the demo backend above the sign-in form. Use the owner's accepted private local candidate for authorized complete operational, AI and QR demonstrations.
+The public Demo Account belongs to a separate synthetic organization and is **read-only**, not a public administrator. Hosted demo mode denies collection of real intake data, private tracking, staff/administrator access, all financial and welfare mutations, and direct AI calls. It uses a new isolated fictional PostgreSQL database, a SELECT-only runtime role, verified TLS and an allowlisted HTTPS frontend. No existing Windows data or private API key is migrated. The dedicated Demo Account credentials are intentionally provided by the demo backend above the sign-in form. Use the owner's accepted private local candidate for authorized complete operational, AI and QR demonstrations.
 
 The English and Urdu interface supports RTL and responsive layouts; some operational labels/messages or dataset values may remain English. Live OpenStreetMap data depends on connectivity; the offline fallback shows actual fictional center coordinates without invented streets. Physical camera verification is device-dependent.
 
@@ -56,9 +56,9 @@ React / TypeScript / Vite  ->  NestJS REST API /api/v1
 
 React Router, Tailwind tooling, Lucide, Recharts, Leaflet/OpenStreetMap, Framer Motion; NestJS, Prisma, JWT, DTO validation, rate limiting. Maps and charts are lazy loaded. Full tenant lifecycle, operational disaster recovery, independent isolation assessment and accounting/production certification remain outside this release.
 
-## Verified owner-side fallback
+## Personal portfolio and private development
 
-The owner confirmed Phase 5 Windows install, **38/38 backend and 9/9 frontend tests**, both production builds, real Gemini Vision and Copilot, finance reconciliation and isolated database migration. Run that accepted installation at **http://127.0.0.1:5370/** (API port 5371) using its own start scripts. Do not re-seed, reset, replace secret files or change existing data before judging. Phase 3/4B are preserved separately. The new cloud release is developed from the exact Phase 5 payload, not an in-place change to Windows.
+The public site is deliberately constrained to fictional, read-only demonstration workflows. Expanded enterprise modules and local operational workflows are maintained separately and are not deployed to this public repository. No production-grade or commercial readiness claim is made; live payments, real personal data, unrestricted administration and live Gemini are disabled in the hosted demo.
 
 ## Reproduce locally (new disposable fictional database only)
 
@@ -72,7 +72,7 @@ The owner confirmed Phase 5 Windows install, **38/38 backend and 9/9 frontend te
 
 In backend: `npm test`, `npm run build`. In frontend: `npm test`, `npm run lint`, `npm run build`. Test scripts under `demo/` can alter fictional records; never run them against a real or accepted demo database. The [Phase 5 report](docs/PHASE5_REPORT.md) records tested decimal reconciliation, isolation, ledger constraints, browser workflows and known limitations. [Final release evidence](docs/FINAL_RELEASE.md) reports actual latest results and publication state. Historical reports under `docs/` are evidence from earlier release candidates, not claims about the final public build. 
 
-**Three-minute demo:** start with the public landing → show command-center live aggregate counts → private local Vision extraction of `demo/fictional-paper-form.png` and human review → Verify, Predict and a center shortage → resource matching and one-time QR verification → finance campaign, restricted fund and exact ledger balances → private local aggregate Copilot. For a public demo, use the displayed restricted judge account to explore read-only synthetic modules, not to enter real details or execute mutations. See [judge demo guide](docs/JUDGE_DEMO.md).
+**Three-minute demo:** start with the public landing → show command-center live aggregate counts → private local Vision extraction of `demo/fictional-paper-form.png` and human review → Verify, Predict and a center shortage → resource matching and one-time QR verification → finance campaign, restricted fund and exact ledger balances → private local aggregate Copilot. For a public demo, use the displayed restricted Demo Account to explore read-only synthetic modules, not to enter real details or execute mutations. See [judge demo guide](docs/JUDGE_DEMO.md).
 
 ## AI use and project attribution
 

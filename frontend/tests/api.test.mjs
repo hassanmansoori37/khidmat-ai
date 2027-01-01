@@ -90,3 +90,21 @@ test('public deadline covers stalled JSON bodies and does not hide ordinary stat
 
 test('public center locator searches only recorded names or areas literally, bounded and case insensitive',async()=>{const {filterRecordedCenters}=await import('../src/public-center-locator.ts');const data=[{id:'a',name:'Gulshan Learning Center',area:'Gulshan-e-Iqbal'},{id:'b',name:'Korangi Outreach',area:'Korangi'}];assert.deepEqual(filterRecordedCenters(data,'  GULSHAN '),[data[0]]);assert.deepEqual(filterRecordedCenters(data,'korangi'),[data[1]]);assert.deepEqual(filterRecordedCenters(data,'[.*]'),[]);assert.equal(data.length,2)});
 test('center reference distances are bounded, ordered, ignore invalid coordinates and exclude reference',async()=>{const {recordedPosition,nearbyRecordedCenters}=await import('../src/public-center-locator.ts');const data=[{id:'a',name:'A',latitude:'24.90',longitude:'67.10'},{id:'b',name:'B',latitude:24.91,longitude:67.10},{id:'c',name:'C',latitude:25.0,longitude:67.2},{id:'x',name:'X',latitude:null,longitude:67}];assert.equal(recordedPosition(data[3]),null);assert.equal(recordedPosition({id:'bad',name:'bad',latitude:' ',longitude:67}),null);assert.equal(recordedPosition({id:'bad',name:'bad',latitude:100,longitude:67}),null);const got=nearbyRecordedCenters(data,'a');assert.deepEqual(got.map(x=>x.center.id),['b','c']);assert.ok(got[0].km>1&&got[0].km<1.2);assert.deepEqual(nearbyRecordedCenters(data,'foreign'),[])});
+
+
+test('public demo report exports only fresh aggregate counters and rejects mismatched or incomplete totals',async()=>{
+ const {demoReport}=await import('../src/demo-report.ts');
+ const overview={totalRequests:18,totalBeneficiaries:18,pending:9,approved:6,delivered:3,duplicateCases:3,byType:[{type:'MEDICAL',count:6},{type:'FOOD',count:6,privateName:'not-for-export'},{type:'RATION',count:6}],byStatus:[{status:'PENDING',count:9},{status:'APPROVED',count:6},{status:'DELIVERED',count:3},{status:'ALLOCATED',count:0},{status:'REJECTED',count:0}],privateField:'not-for-export'};
+ const snapshot={overview,beneficiaries:[{name:'not-for-export'}],privateNotes:'not-for-export'};
+ const date=new Date('2027-01-01T00:00:00Z');
+ const csv=demoReport(snapshot,date);
+ assert.match(csv,/Fictional read-only portfolio demo/);
+ assert.match(csv,/"Total requests","18"/);
+ assert.match(csv,/"Assistance category","FOOD","6"/);
+ assert.doesNotMatch(csv,/not-for-export/);
+ assert.equal(demoReport({overview:{...overview,totalRequests:19}},date),null);
+ assert.equal(demoReport({overview:{...overview,byType:[{type:'=unsafe',count:18}]}},date),null);
+ assert.equal(demoReport({overview:{...overview,byStatus:[...overview.byStatus,{status:'PENDING',count:9}]}},date),null);
+ assert.equal(demoReport({overview:{...overview,pending:'9'}},date),null);
+ assert.equal(demoReport(snapshot,new Date('bad')),null);
+});

@@ -12,6 +12,7 @@ import {filterRecordedCenters} from './public-center-locator';
 import {useLanguage} from './Language';
 import {useIntelText,localIntelDate} from './intelligence-copy';
 import './intelligence-next.css';
+import {demoReport} from './demo-report';
 
 const MapView = lazy(() => import('./MapView'));
 const Chart = lazy(() => import('./ChartView'));
@@ -93,6 +94,8 @@ export function CommandCenter({readOnly=false}:{readOnly?:boolean}) {
   const {t,urdu}=useLanguage(),ui=useIntelText();
   const q = useLive('/analytics/command-center', 30000), d = q.data?.overview || {}, alerts = rows(q.data?.stockAlerts), forecastAlerts = rows(q.data?.forecastAlerts), activity = rows(q.data?.recentActivity), forecasts = rows(q.data?.forecasts);
   const [showAlerts, setShowAlerts] = useState(false);
+  // The public report is a deliberate, strict allowlist of fresh aggregate counters. No raw records.
+  const publicReport = readOnly && publicDemoBuild && q.updated && !q.busy && !q.error ? demoReport(q.data,q.updated) : null;
   // Exclude unknown estimates from sums; center-specific deficits are not offset by another center's surplus.
   const knownForecasts=forecasts.filter(f=>typeof f.expected==='number'&&Number.isFinite(f.expected)&&typeof f.shortage==='number'&&Number.isFinite(f.shortage));
   const projectedShortages=knownForecasts.filter(f=>f.shortage>0);
@@ -107,11 +110,13 @@ export function CommandCenter({readOnly=false}:{readOnly?:boolean}) {
     <Head eyebrow="OPERATIONS OVERVIEW" title="Welfare at a glance" description="Monitor the full assistance journey — from incoming requests to accountable delivery.">
       <div className="intel-actions">
         <button className="btn secondary" onClick={() => setShowAlerts(!showAlerts)} aria-expanded={showAlerts} aria-controls="intel-alerts"><Bell size={17} /> {ui("Notifications")} {q.data && <span className="intel-count">{alerts.length + forecastAlerts.length}</span>}</button>
+        {readOnly&&publicDemoBuild&&<button disabled={!publicReport} className="btn secondary" onClick={()=>{if(publicReport)download(publicReport,'khidmat-fictional-welfare-summary.csv','text/csv;charset=utf-8')}}><Download size={17}/>{t('Export summary CSV','خلاصہ CSV ڈاؤن لوڈ کریں')}</button>}
         <button disabled={q.busy} className="btn secondary" onClick={q.reload}><RefreshCw size={17} className={q.busy ? 'intel-spin' : ''} />{ui(q.busy ? 'Refreshing…' : 'Refresh now')}</button>
       </div>
     </Head>
     <ErrorBox text={q.error} />
     <Freshness updated={q.updated} busy={q.busy} error={q.error} waiting="Awaiting live data" />
+    {readOnly&&publicDemoBuild&&<p className="intel-method-note"><ShieldCheck size={16}/>{t("The summary CSV contains fictional aggregate counts only. Refresh successfully before exporting; no personal records are included. CSV column labels are in English.","خلاصہ CSV میں صرف فرضی مجموعی اعداد ہیں۔ ڈاؤن لوڈ سے پہلے کامیاب تازہ کاری کریں؛ ذاتی ریکارڈ شامل نہیں۔ CSV کے کالم انگریزی میں ہیں۔")}</p>}
     {showAlerts && <section id="intel-alerts" className="panel notification-panel intel-notifications">
       <PanelHead icon={Bell} title="Operational notifications" hint="Stock pressure now and forecast shortages tomorrow"><button className="btn secondary small" onClick={() => setShowAlerts(false)}>{ui("Close")}</button></PanelHead>
       <div className="intel-notification-grid">
